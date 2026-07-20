@@ -148,6 +148,8 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                   <motion.img 
                     src={dest.image} 
                     alt={dest.name} 
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover opacity-60 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700 ease-[0.16, 1, 0.3, 1]"
                   />
@@ -252,6 +254,8 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                 <img 
                   src={selectedDest.image} 
                   alt={selectedDest.name} 
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

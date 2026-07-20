@@ -30,7 +30,7 @@ export const DESTINATIONS: Destination[] = [
     highlights: ["VIP Louvre & Musée d'Orsay entries", "Hidden Marais secret courtyard walks", "Aged cheese & fine wine tasting cellars"],
     bestTime: "April to October",
     idealDuration: "4 - 6 Days",
-    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=60"
+    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format,compress&w=600&q=50"
   },
   {
     id: "normandy",
@@ -40,7 +40,7 @@ export const DESTINATIONS: Destination[] = [
     highlights: ["Private guided D-Day history tour", "Mont Saint-Michel evening bypass", "Artisanal Calvados distillery tastings"],
     bestTime: "May to September",
     idealDuration: "3 - 4 Days",
-    image: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=60"
+    image: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format,compress&w=600&q=50"
   },
   {
     id: "champagne",
@@ -50,7 +50,7 @@ export const DESTINATIONS: Destination[] = [
     highlights: ["Grand Cru chalk-cellar private access", "Tasting with independent boutique growers", "UNESCO Champagne avenue strolls"],
     bestTime: "June to October",
     idealDuration: "2 - 3 Days",
-    image: "https://images.unsplash.com/photo-1558000143-a613f1737e8c?auto=format&fit=crop&w=800&q=60"
+    image: "https://images.unsplash.com/photo-1558000143-a613f1737e8c?auto=format,compress&w=600&q=50"
   },
   {
     id: "provence",
@@ -60,7 +60,7 @@ export const DESTINATIONS: Destination[] = [
     highlights: ["Luberon Valley private medieval village tour", "Bespoke olive oil mill press tastings", "Private cooking with fresh market produce"],
     bestTime: "June to July (Lavender) or September",
     idealDuration: "4 - 5 Days",
-    image: "https://images.unsplash.com/photo-1501925345717-38e8be34d538?auto=format&fit=crop&w=800&q=60"
+    image: "https://images.unsplash.com/photo-1501925345717-38e8be34d538?auto=format,compress&w=600&q=50"
   },
   {
     id: "french-riviera",
@@ -70,7 +70,7 @@ export const DESTINATIONS: Destination[] = [
     highlights: ["Private catamaran sail along Estérel cliffs", "Saint-Paul-de-Vence gallery walkthroughs", "Perched Eze village private guide"],
     bestTime: "May to October",
     idealDuration: "4 - 6 Days",
-    image: "https://images.unsplash.com/photo-1520697920495-ee23b2c3773a?auto=format&fit=crop&w=800&q=60"
+    image: "https://images.unsplash.com/photo-1520697920495-ee23b2c3773a?auto=format,compress&w=600&q=50"
   },
   {
     id: "loire-valley",
@@ -80,7 +80,7 @@ export const DESTINATIONS: Destination[] = [
     highlights: ["Private hot air balloon over châteaux", "Exclusive entry to family-owned castles", "Vouvray wine tasting in tufa caves"],
     bestTime: "April to October",
     idealDuration: "3 - 4 Days",
-    image: "https://images.unsplash.com/photo-1543336496-d249d300ebdf?auto=format&fit=crop&w=800&q=60"
+    image: "https://images.unsplash.com/photo-1543336496-d249d300ebdf?auto=format,compress&w=600&q=50"
   },
   {
     id: "bordeaux",
@@ -90,7 +90,7 @@ export const DESTINATIONS: Destination[] = [
     highlights: ["Saint-Émilion private vineyard bike tour", "Grand Cru Classé private barrel tastings", "Seafood tasting at Bassin d'Arcachon"],
     bestTime: "May to October",
     idealDuration: "3 - 5 Days",
-    image: "https://images.unsplash.com/photo-1528650389335-51369d76c6c4?auto=format&fit=crop&w=800&q=60"
+    image: "https://images.unsplash.com/photo-1528650389335-51369d76c6c4?auto=format,compress&w=600&q=50"
   }
 ];
 
