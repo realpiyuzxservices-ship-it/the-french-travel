@@ -65,7 +65,7 @@ export default function HomeView({ onStartPlanning, setActiveTab }: HomeViewProp
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="eyebrow mb-10"
+          className="eyebrow mb-6"
           id="hero-eyebrow"
         >
           Bespoke France &nbsp;·&nbsp; Since 2018
@@ -100,7 +100,7 @@ export default function HomeView({ onStartPlanning, setActiveTab }: HomeViewProp
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
-          className="subtext text-white/70 font-normal mt-6 mb-12 text-center max-w-xl"
+          className="subtext text-white/70 font-normal mt-5 mb-8 text-center max-w-xl"
           id="hero-subtext"
         >
           Bespoke trips, private tours, and concierge service across France — crafted around you, not pulled from a brochure.

@@ -202,10 +202,10 @@ html, body {
 }
 
 .headline-xl {
-  font-size: clamp(60px, 10vw, 130px);
-  line-height: 0.95;
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 1.02;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   max-width: 20ch;
   color: rgba(255, 255, 255, 1);
 }

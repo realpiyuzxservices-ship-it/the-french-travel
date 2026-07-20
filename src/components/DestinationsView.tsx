@@ -49,7 +49,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6"
+            className="flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4"
           >
             <CompassIcon className="w-3.5 h-3.5 text-white/60 animate-spin-slow" />
             <span className="text-[9px] font-mono font-semibold tracking-[0.25em] text-white/80 uppercase">Curated France Hubs</span>
@@ -68,7 +68,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.0, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="subtext text-white/70 font-normal mt-6 mb-12 text-center max-w-xl"
+            className="subtext text-white/70 font-normal mt-5 mb-8 text-center max-w-xl"
           >
             Discover regions hand-crafted and organized for you by Marie. From the chalk-excavated champagne cellars to private catamarans on the Riviera.
           </motion.p>
