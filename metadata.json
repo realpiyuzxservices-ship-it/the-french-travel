@@ -1,0 +1,6 @@
+{
+  "name": "The French Travel",
+  "description": "Live France Like You Belong Here — Bespoke luxury trips, private tours, and concierge service across France.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

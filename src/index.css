@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  
+  --color-white-100: rgba(255, 255, 255, 1);
+  --color-white-70: rgba(255, 255, 255, 0.90);
+  --color-white-45: rgba(255, 255, 255, 0.65);
+  --color-white-25: rgba(255, 255, 255, 0.35);
+  --color-white-12: rgba(255, 255, 255, 0.15);
+  --color-white-08: rgba(255, 255, 255, 0.10);
+  --color-white-06: rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Base resets */
+html, body {
+  background-color: #000000;
+  color: rgba(255, 255, 255, 1);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App root — transparent so 3D canvas shows through */
+#app-root-container, #prototype-frame {
+  background: transparent;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 255, 255, 0.25);
+  color: #000000;
+}
+
+/* Editorial styling classes representing the brand aesthetics */
+.editorial-border {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.editorial-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-solid {
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1), background 0.3s ease;
+}
+
+.btn-solid:hover {
+  transform: translateY(-1px);
+  background-color: #f0f0f0;
+}
+
+.btn-solid:active {
+  transform: translateY(0);
+}
+
+.nav-pill {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .nav-pill {
+    display: flex !important;
+    align-items: center;
+    gap: 34px;
+    padding: 11px 28px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+}
+
+.nav-pill button {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.70);
+  letter-spacing: 0.01em;
+  transition: color 0.25s ease;
+  cursor: pointer;
+}
+
+.nav-pill button:hover {
+  color: rgba(255, 255, 255, 1);
+}
+
+/* Glass panel style */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.glass-card-deep {
+  background: rgba(10, 12, 25, 0.55);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Marquee slide left animation */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: scrollLeft 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Precise HTML Mirroring Classes */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 40px 16px 30px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 1);
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: clamp(40px, 6.5vw, 80px);
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+  color: rgba(255, 255, 255, 1);
+}
+
+.headline-xl {
+  font-size: clamp(60px, 10vw, 130px);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  max-width: 20ch;
+  color: rgba(255, 255, 255, 1);
+}
+
+.headline em {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.subtext {
+  max-width: 48ch;
+  font-size: clamp(13.5px, 1.4vw, 15px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 1);
+}
+
+.cta-pill {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 7px 7px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  width: min(420px, 90vw);
+}
+
+.cta-pill input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 1);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 0;
+}
+
+.cta-pill input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.cta-pill input:focus {
+  outline: none;
+}
+
+.logo-section {
+  padding: 0 clamp(20px, 4vw, 56px) 56px;
+  width: 100%;
+}
+
+.logo-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  margin-bottom: 26px;
+}
+
+.logo-label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: scrollLeft 34s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+}
+
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(28px, 4vw, 56px);
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.logo-item:hover {
+  color: rgba(255, 255, 255, 1);
+}
+
+.logo-item svg {
+  height: 20px;
+  width: auto;
+  fill: currentColor;
+  margin-right: 9px;
+  flex-shrink: 0;
+}
