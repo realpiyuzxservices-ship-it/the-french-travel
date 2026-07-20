@@ -1,20 +1,73 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🇫🇷 The French Travel — Bespoke Travel Concierge
 
-# Run and deploy your AI Studio app
+> A premium, cinematic travel website for a bespoke France travel concierge service. Built with React, TypeScript, Vite, and Tailwind CSS, featuring a custom frame-by-frame 3D scroll animation.
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/dbbfbb9f-e48f-4bde-9581-84f7d07d1d02
+## Business Overview
 
-## Run Locally
+**The French Travel** is a luxury, bespoke travel concierge service specialising in private, fully-curated trips across France. Founded and operated by Marie, every itinerary is hand-crafted — not templated — around each client's vision, pace, and emotional goals.
 
-**Prerequisites:**  Node.js
+### Services
+- **Bespoke Trip Architecture** — Personalised itineraries built from scratch for each client
+- **Private Concierge Access** — Direct 24/7 contact with Marie throughout your trip
+- **Exclusive Partnerships** — Private access to châteaux, wine estates, art galleries & local guides
+- **The French Roadbook** — A beautiful physical + digital travel guide delivered before departure
 
+### Destinations
+Paris · Normandy · Champagne · Provence · French Riviera · Loire Valley
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Pricing
+A transparent **€300 design fee** covers all trip research, planning, and concierge outreach — with zero hidden commissions from properties or suppliers.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | React 18 + TypeScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS v4 + Vanilla CSS |
+| Animations | Motion (Framer Motion) |
+| 3D Background | Custom Canvas frame-by-frame animation (300 frames) |
+| Icons | Lucide React |
+| Fonts | DM Sans + Playfair Display (Google Fonts) |
+
+---
+
+## Running Locally
+
+**Prerequisites:** Node.js 18+
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+---
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── canvas/BackgroundCanvas.tsx   # 3D scroll animation
+│   ├── HomeView.tsx                  # Hero & testimonials
+│   ├── DestinationsView.tsx          # Region cards
+│   ├── ProcessView.tsx               # How it works
+│   ├── Navigation.tsx                # Top nav bar
+│   └── ...
+├── data.ts                           # All site content & data
+├── types.ts                          # TypeScript interfaces
+└── index.css                         # Global styles & design system
+```
+
+---
+
+*The French Travel — Crafted around you, not pulled from a brochure.*
