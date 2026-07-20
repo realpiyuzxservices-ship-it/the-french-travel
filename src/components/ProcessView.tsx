@@ -9,36 +9,6 @@ interface ProcessViewProps {
 
 export default function ProcessView({ onStartPlanning }: ProcessViewProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [activeStep, setActiveStep] = useState(0);
-
-  const stepRefs = [
-    useRef<HTMLDivElement>(null),
-    useRef<HTMLDivElement>(null),
-    useRef<HTMLDivElement>(null),
-    useRef<HTMLDivElement>(null),
-  ];
-
-  // Bind scroll to #prototype-frame, not window
-  useEffect(() => {
-    const frame = document.getElementById('prototype-frame');
-    if (!frame) return;
-
-    const handleScroll = () => {
-      const scrollPosition = frame.scrollTop + frame.clientHeight * 0.45;
-      let currentActive = 0;
-      for (let i = 0; i < stepRefs.length; i++) {
-        const el = stepRefs[i].current;
-        if (el && el.offsetTop <= scrollPosition) {
-          currentActive = i;
-        }
-      }
-      setActiveStep(currentActive);
-    };
-
-    frame.addEventListener('scroll', handleScroll, { passive: true });
-    setTimeout(handleScroll, 100);
-    return () => frame.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const steps = [
     {
@@ -47,7 +17,7 @@ export default function ProcessView({ onStartPlanning }: ProcessViewProps) {
       subtitle: "Share Your Vision",
       description: "Submit our short, curated travel questionnaire detailing your preferred dates, party size, and travel style. Marie schedules a personalized consultation to understand the emotional and practical goals of your trip.",
       tip: "Marie responds personally within 24 hours.",
-      image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format,compress&w=600&q=50",
       graphicContent: (
         <div className="flex flex-col h-full justify-between p-6 glass-card border border-white/10 rounded-2xl">
           <div>
@@ -81,7 +51,7 @@ export default function ProcessView({ onStartPlanning }: ProcessViewProps) {
       subtitle: "The €300 Travel Design Fee",
       description: "Our non-refundable €300 design fee allows us to operate without conflicting commissions. This covers dedicated researching hours, direct custom concierge outreach, locking in the finest guides, and infinite route mapping revisions.",
       tip: "We work strictly in your interest, securing direct local pricing.",
-      image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format,compress&w=600&q=50",
       highlight: true,
       graphicContent: (
         <div className="flex flex-col h-full justify-between p-6 glass-card border border-amber-500/20 rounded-2xl bg-gradient-to-br from-amber-500/10 to-transparent">
@@ -105,7 +75,7 @@ export default function ProcessView({ onStartPlanning }: ProcessViewProps) {
       subtitle: "Crafting to Perfection",
       description: "Explore a rich, bespoke digital itinerary outlining curated lodging, private chauffeured transfers, and unique daily excursions. We refine the timing, routes, and specific activities side-by-side with you until it aligns beautifully.",
       tip: "Iterate as much as needed; perfection requires collaboration.",
-      image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format,compress&w=600&q=50",
       graphicContent: (
         <div className="flex flex-col h-full justify-between p-6 glass-card border border-white/10 rounded-2xl">
           <div>
@@ -133,7 +103,7 @@ export default function ProcessView({ onStartPlanning }: ProcessViewProps) {
       subtitle: "Seamless Execution",
       description: "Once approved, we secure all lodging, train bookings, museum entries, and guide reservations. Before you depart, you receive a beautiful, meticulously detailed Digital & Physical Roadbook filled with daily walkthroughs, recommendations, and direct 24/7 concierge support.",
       tip: "Your private key to France, loaded with maps and contacts.",
-      image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format,compress&w=600&q=50",
       graphicContent: (
         <div className="flex flex-col h-full justify-between p-6 glass-card border border-white/10 rounded-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 p-3 opacity-5">
@@ -196,36 +166,32 @@ export default function ProcessView({ onStartPlanning }: ProcessViewProps) {
         </div>
       </section>
 
-      {/* INTERACTIVE SPLIT SCROLL TIMELINE */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24" id="timeline-scroll-section">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      {/* ALTERNATING TIMELINE */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative" id="timeline-alternating-section">
+        {/* Center Line for Desktop */}
+        <div className="hidden md:block absolute left-1/2 top-24 bottom-24 w-[1px] bg-white/10 -translate-x-1/2 z-0"></div>
 
-          {/* Left — Sticky graphic */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 hidden lg:flex flex-col gap-6" id="sticky-graphic-col">
-            <div className="relative h-[360px] w-full rounded-[32px] overflow-hidden border border-white/15 glass-card-deep p-1 shadow-2xl">
-              <AnimatePresence mode="wait">
-                {steps.map((step, idx) => {
-                  if (idx !== activeStep) return null;
-                  return (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, scale: 0.96, y: 15 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.96, y: -15 }}
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 flex flex-col p-8 justify-between h-full"
-                    >
-                      <div className="absolute inset-0 z-0">
-                        <img
-                          src={step.image}
-                          alt={step.title}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover opacity-20 filter saturate-[0.15]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/70"></div>
-                      </div>
-
-                      <div className="relative z-10 flex items-center justify-between">
+        <div className="flex flex-col gap-20 md:gap-32 relative z-10">
+          {steps.map((step, idx) => {
+            const isEven = idx % 2 === 1;
+            
+            return (
+              <div key={idx} className={`flex flex-col md:flex-row items-center gap-10 md:gap-16 ${isEven ? 'md:flex-row-reverse' : ''}`}>
+                
+                {/* Graphic Side */}
+                <div className="w-full md:w-1/2 flex justify-center">
+                  <div className="relative h-[360px] w-full max-w-md rounded-[32px] overflow-hidden border border-white/15 glass-card-deep p-1 shadow-2xl group">
+                    <img
+                      src={step.image}
+                      alt={step.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="absolute inset-0 w-full h-full object-cover opacity-20 filter saturate-[0.15] group-hover:scale-105 group-hover:opacity-30 transition-all duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/70"></div>
+                    
+                    <div className="relative z-10 flex flex-col p-8 justify-between h-full">
+                      <div className="flex items-center justify-between">
                         <span className="text-[9px] font-mono font-bold tracking-widest text-white/30 uppercase">
                           Curation Base / {step.num}
                         </span>
@@ -233,105 +199,53 @@ export default function ProcessView({ onStartPlanning }: ProcessViewProps) {
                           Active
                         </span>
                       </div>
-
+                      
                       <div className="relative z-10 w-full h-[190px] mt-2">
                         {step.graphicContent}
                       </div>
 
-                      <div className="relative z-10 text-[10px] text-white/50 italic flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <div className="relative z-10 text-[10px] text-white/50 italic flex items-center gap-1.5 mt-2">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                         <span>Marie's Tip: {step.tip}</span>
                       </div>
-                    </motion.div>
-                  );
-                })}
-              </AnimatePresence>
-            </div>
-
-            <div className="flex gap-2.5 justify-center">
-              {steps.map((_, idx) => (
-                <div
-                  key={idx}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${idx === activeStep ? 'w-8 bg-white' : 'w-2 bg-white/20'}`}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Right — Scrolling narrative */}
-          <div className="lg:col-span-7 flex flex-col gap-12 sm:gap-20 relative pl-4 sm:pl-8" id="narrative-scrolling-col">
-            <div className="absolute left-0 top-4 bottom-4 w-[2px] bg-white/10 z-0">
-              <div
-                className="absolute top-0 left-[-2px] w-[6px] bg-gradient-to-b from-blue-600 via-cyan-400 to-blue-500 blur-[6px] opacity-80 transition-all duration-500"
-                style={{ height: `${((activeStep + 1) / steps.length) * 100}%` }}
-              />
-              <div
-                className="absolute top-0 left-0 w-full bg-gradient-to-b from-blue-400 via-cyan-300 to-blue-500 transition-all duration-300 shadow-[0_0_12px_rgba(59,130,246,0.8)]"
-                style={{ height: `${((activeStep + 1) / steps.length) * 100}%` }}
-              />
-            </div>
-
-            {steps.map((step, idx) => {
-              const isActive = idx === activeStep;
-              return (
-                <div
-                  key={idx}
-                  ref={stepRefs[idx]}
-                  className={`flex flex-col relative pl-6 sm:pl-10 transition-all duration-500 z-10 ${isActive ? 'opacity-100' : 'opacity-40'}`}
-                  id={`process-step-${step.num}`}
-                >
-                  <div className={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full transition-all duration-500 border ${
-                    isActive
-                      ? 'bg-cyan-300 border-blue-400 scale-125 shadow-[0_0_15px_rgba(56,189,248,1)]'
-                      : 'bg-neutral-800 border-white/20'
-                  }`} />
-
-                  {/* Mobile graphic */}
-                  <div className="lg:hidden w-full h-[220px] rounded-2xl overflow-hidden border border-white/10 mb-6 glass-card p-4">
-                    {step.graphicContent}
+                    </div>
                   </div>
+                </div>
 
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl sm:text-4xl font-mono font-bold text-white/25">{step.num}</span>
+                {/* Text Side */}
+                <div className="w-full md:w-1/2 flex flex-col">
+                  <div className="flex items-center gap-4 mb-4">
+                    <span className="text-4xl md:text-5xl font-mono font-bold text-white/20">{step.num}</span>
                     <div>
-                      <h3 className={`text-lg sm:text-xl font-sans font-medium tracking-tight ${step.highlight ? 'text-amber-300' : 'text-white'}`}>
+                      <h3 className={`text-xl md:text-2xl font-sans font-medium tracking-tight ${step.highlight ? 'text-amber-300' : 'text-white'}`}>
                         {step.title}
                       </h3>
-                      <p className="text-[10px] text-white/45 font-mono font-bold uppercase tracking-widest mt-0.5">
+                      <p className="text-[10px] text-white/45 font-mono font-bold uppercase tracking-widest mt-1">
                         {step.subtitle}
                       </p>
                     </div>
                   </div>
-
-                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light mt-5">
+                  
+                  <p className="text-sm md:text-base text-white/70 leading-relaxed font-light mb-6">
                     {step.description}
                   </p>
 
-                  <div className="flex items-center gap-2 mt-4 text-[11px] text-white/50 glass-card p-3 rounded-xl border border-white/10 w-fit">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span>Marie's Tip: {step.tip}</span>
-                  </div>
-
                   {step.highlight && (
-                    <div className="mt-6 p-5 rounded-2xl glass-card border border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                      <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-white/5 border border-white/10 rounded-xl">
-                          <DollarSign className="w-4 h-4 text-white" />
-                        </div>
-                        <div>
-                          <span className="text-[9px] font-mono text-white/45 uppercase tracking-widest block font-bold">Absolute Value Guarantee</span>
-                          <span className="text-xs text-white/80 font-light mt-0.5 block">No hidden kickbacks from properties.</span>
-                        </div>
+                    <div className="p-4 rounded-2xl glass-card border border-white/10 flex items-start gap-4">
+                      <div className="p-2.5 bg-white/5 border border-white/10 rounded-xl shrink-0">
+                        <DollarSign className="w-4 h-4 text-white" />
                       </div>
-                      <span className="text-[10px] font-mono font-bold text-white bg-white/10 px-3 py-1.5 rounded-md uppercase tracking-wider">
-                        100% Unbiased
-                      </span>
+                      <div>
+                        <span className="text-[9px] font-mono text-white/45 uppercase tracking-widest block font-bold">Absolute Value Guarantee</span>
+                        <span className="text-xs text-white/80 font-light mt-0.5 block">No hidden kickbacks from properties. 100% Unbiased.</span>
+                      </div>
                     </div>
                   )}
                 </div>
-              );
-            })}
-          </div>
+
+              </div>
+            );
+          })}
         </div>
       </section>
 
