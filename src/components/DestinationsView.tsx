@@ -42,7 +42,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
   return (
     <div className="w-full text-left bg-transparent text-white relative overflow-hidden" id="destinations-view-container">
       
-      {/* SECTION 1: CINEMATIC PARALLAX HERO */}
+      {/* SECTION 1: CINEMATIC PARALLAX HERO — blends with 3D canvas */}
       <section className="w-full min-h-screen flex flex-col items-center justify-end pt-28 pb-[18vh]" id="destinations-hero">
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
           <motion.div
@@ -51,7 +51,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4"
           >
-            <CompassIcon className="w-3.5 h-3.5 text-white/60 animate-spin-slow" />
+            <CompassIcon className="w-3.5 h-3.5 text-white/60" />
             <span className="text-[9px] font-mono font-semibold tracking-[0.25em] text-white/80 uppercase">Curated France Hubs</span>
           </motion.div>
 
@@ -90,7 +90,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
 
       {/* FILTER & SEARCH BAR SECTION */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 sm:-mt-12 relative z-20 mb-16" id="filters-container">
-        <div className="glass-card-deep border border-white/10 p-6 sm:p-8 rounded-[24px] shadow-2xl flex flex-col lg:flex-row gap-6 justify-between items-center">
+        <div className="bg-neutral-950/90 backdrop-blur-xl border border-white/10 p-6 sm:p-8 rounded-[24px] shadow-2xl flex flex-col lg:flex-row gap-6 justify-between items-center">
           
           <div className="flex flex-wrap gap-2 justify-center lg:justify-start w-full lg:w-auto">
             {categories.map((cat) => (
@@ -108,7 +108,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
             ))}
           </div>
 
-          <div className="w-full lg:max-w-md p-1 rounded-full border border-white/10 flex items-center glass-card focus-within:border-white/30 transition-all">
+          <div className="w-full lg:max-w-md p-1 rounded-full border border-white/10 flex items-center bg-black/60 focus-within:border-white/30 transition-all">
             <Search className="w-4 h-4 text-white/40 ml-4 shrink-0" />
             <input
               type="text"
@@ -141,7 +141,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.8, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative h-[440px] rounded-[32px] overflow-hidden border border-white/10 glass-card flex flex-col justify-end p-6 sm:p-8 hover:border-white/30 hover:shadow-3xl transition-all duration-500"
+                className="group relative h-[440px] rounded-[32px] overflow-hidden border border-white/10 bg-neutral-950 flex flex-col justify-end p-6 sm:p-8 hover:border-white/30 hover:shadow-3xl transition-all duration-500"
                 id={`dest-card-${dest.id}`}
               >
                 <div className="absolute inset-0 z-0 overflow-hidden">
@@ -153,12 +153,12 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover opacity-60 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700 ease-[0.16, 1, 0.3, 1]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
                 </div>
 
                 <div className="absolute top-6 left-6 flex flex-wrap gap-1.5 z-10">
                   {getTagsForDestination(dest.id).map(tag => (
-                    <span key={tag} className="px-2.5 py-1 rounded-full glass-card border border-white/10 text-[8px] font-mono font-medium uppercase tracking-widest text-white/70">
+                    <span key={tag} className="px-2.5 py-1 rounded-full bg-black/60 border border-white/10 backdrop-blur-sm text-[8px] font-mono font-medium uppercase tracking-widest text-white/70">
                       {tag}
                     </span>
                   ))}
@@ -192,7 +192,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                   <div className="flex gap-2.5 mt-6 pt-5 border-t border-white/10">
                     <button
                       onClick={() => setSelectedDest(dest)}
-                      className="flex-1 border border-white/15 text-white text-[9px] font-mono font-bold uppercase tracking-widest py-3 px-4 rounded-full transition-all cursor-pointer text-center glass-card hover:bg-white hover:text-black hover:border-white"
+                      className="flex-1 border border-white/15 text-white text-[9px] font-mono font-bold uppercase tracking-widest py-3 px-4 rounded-full transition-all cursor-pointer text-center bg-black/40 backdrop-blur-sm hover:bg-white hover:text-black hover:border-white"
                       id={`dest-details-btn-${dest.id}`}
                     >
                       Details
@@ -214,7 +214,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-20 border border-white/10 rounded-[32px] p-8 max-w-lg mx-auto glass-card-deep"
+            className="text-center py-20 border border-white/10 rounded-[32px] p-8 max-w-lg mx-auto bg-neutral-950"
           >
             <Compass className="w-10 h-10 text-white/30 mx-auto mb-4" />
             <p className="text-sm text-white/55 font-light leading-relaxed">No matching destinations found under "{selectedTag}" matching "{searchQuery}". Let's start with a completely customized itinerary instead.</p>
@@ -239,12 +239,12 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.98 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-4xl glass-card-deep border border-white/15 rounded-[32px] overflow-hidden relative max-h-[92vh] flex flex-col md:flex-row shadow-2xl z-10"
+              className="w-full max-w-4xl bg-neutral-950 border border-white/15 rounded-[32px] overflow-hidden relative max-h-[92vh] flex flex-col md:flex-row shadow-2xl z-10"
               id="dest-detail-modal"
             >
               <button
                 onClick={() => setSelectedDest(null)}
-                className="absolute top-6 right-6 p-2 rounded-full border border-white/10 glass-card text-white/60 hover:text-white cursor-pointer transition-all z-20"
+                className="absolute top-6 right-6 p-2 rounded-full border border-white/10 bg-black/60 backdrop-blur-md text-white/60 hover:text-white cursor-pointer transition-all z-20"
                 aria-label="Close details"
               >
                 <X className="w-4 h-4" />
@@ -259,8 +259,8 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black via-transparent to-transparent"></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-neutral-950 via-transparent to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent"></div>
                 
                 <div className="absolute bottom-6 left-6 right-6">
                   <span className="text-[9px] font-mono font-bold text-white/50 uppercase tracking-[0.25em] block mb-1">Featured Location</span>
@@ -273,14 +273,14 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                 
                 <div className="space-y-6">
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="glass-card p-4 border border-white/5 rounded-2xl flex flex-col justify-between">
+                    <div className="bg-white/5 p-4 border border-white/5 rounded-2xl flex flex-col justify-between">
                       <span className="block text-[8px] font-mono font-bold text-white/40 uppercase tracking-widest">Ideal Length</span>
                       <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-white font-medium mt-1">
                         <Clock className="w-4 h-4 text-white/50" />
                         {selectedDest.idealDuration}
                       </span>
                     </div>
-                    <div className="glass-card p-4 border border-white/5 rounded-2xl flex flex-col justify-between">
+                    <div className="bg-white/5 p-4 border border-white/5 rounded-2xl flex flex-col justify-between">
                       <span className="block text-[8px] font-mono font-bold text-white/40 uppercase tracking-widest">Best Season</span>
                       <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-white font-medium mt-1">
                         <Calendar className="w-4 h-4 text-white/50" />
@@ -297,7 +297,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                   </div>
 
                   {selectedDest.localSecret && (
-                    <div className="glass-card border border-amber-500/20 p-5 rounded-2xl relative overflow-hidden bg-gradient-to-br from-amber-500/10 to-transparent">
+                    <div className="bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-500/20 p-5 rounded-2xl relative overflow-hidden">
                       <div className="absolute top-0 right-0 p-3 opacity-15">
                         <Sparkles className="w-8 h-8 text-amber-400" />
                       </div>
@@ -316,7 +316,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                     <div className="flex flex-col gap-2.5">
                       {selectedDest.highlights.map((highlight, hIdx) => (
                         <div key={hIdx} className="flex items-start gap-2.5 text-xs text-white/70 font-light">
-                          <Check className="w-4 h-4 text-white mt-0.5 shrink-0 glass-card rounded-full p-0.5 border border-white/10" />
+                          <Check className="w-4 h-4 text-white mt-0.5 shrink-0 bg-white/10 rounded-full p-0.5" />
                           <span>{highlight}</span>
                         </div>
                       ))}
