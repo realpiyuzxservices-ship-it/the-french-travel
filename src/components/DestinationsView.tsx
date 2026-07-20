@@ -254,7 +254,7 @@ export default function DestinationsView({ onSelectDestination }: DestinationsVi
                 <img 
                   src={selectedDest.image} 
                   alt={selectedDest.name} 
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
