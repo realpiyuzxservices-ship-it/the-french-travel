@@ -1,6 +1,9 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'motion/react';
 import { Compass, Sparkles, Star, HelpCircle, ChevronDown, Award, Crown, ShieldCheck, ArrowRight } from 'lucide-react';
+import parisPontDesArts from '../assets/images/paris_pont_des_arts_1784483639369.jpg';
+import testimonialParisCouple from '../assets/images/testimonial_paris_couple_1784484820401.jpg';
+import testimonialRivieraCouple from '../assets/images/testimonial_riviera_couple_1784484834845.jpg';
 
 interface HomeViewProps {
   onStartPlanning: (prefilledEmail?: string) => void;
@@ -173,7 +176,7 @@ export default function HomeView({ onStartPlanning, setActiveTab }: HomeViewProp
         <div className="relative w-full max-w-[420px] mx-auto flex items-center justify-center mb-12 px-6 md:px-0" id="architectural-mockup-wrapper">
           <div className="relative w-full overflow-hidden border border-white/10 rounded-2xl glass-card shadow-2xl">
             <img 
-              src="/src/assets/images/eiffel_tower_dark_bg_1784485583258.jpg" 
+              src="/paris_street_flag_1784483654022.jpg" 
               alt="Eiffel Tower" 
               referrerPolicy="no-referrer"
               className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity duration-500 mix-blend-screen"
@@ -261,7 +264,7 @@ export default function HomeView({ onStartPlanning, setActiveTab }: HomeViewProp
 
         <div className="relative w-full overflow-hidden border border-white/10 rounded-3xl glass-card aspect-[21/9]">
           <img 
-            src="/src/assets/images/paris_luxury_travel_1784482086186.jpg" 
+            src={parisPontDesArts}
             alt="Cinematic Paris Luxury Travel Vista" 
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-700"
@@ -335,7 +338,7 @@ export default function HomeView({ onStartPlanning, setActiveTab }: HomeViewProp
             >
               <div className="relative w-full h-44 overflow-hidden">
                 <img 
-                  src={i === 0 ? "/src/assets/images/testimonial_paris_couple_1784484820401.jpg" : "/src/assets/images/testimonial_riviera_couple_1784484834845.jpg"} 
+                  src={i === 0 ? testimonialParisCouple : testimonialRivieraCouple}
                   alt={cs.regions} 
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover opacity-75 group-hover:opacity-90 transition-opacity duration-500"

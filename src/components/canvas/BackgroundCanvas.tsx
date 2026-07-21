@@ -6,26 +6,22 @@ export default function BackgroundCanvas() {
   // Custom scroll tracking
   const scrollData = useRef({ current: 0, target: 0 });
   const frameCount = 300;
-  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(frameCount).fill(null));
 
-  // Preload images
+  // Function to load a single image
+  const loadImage = (index: number) => {
+    if (imagesRef.current[index]) return imagesRef.current[index];
+    const img = new Image();
+    const paddedNum = (index + 1).toString().padStart(3, '0');
+    img.src = `/extracted/ezgif-frame-${paddedNum}.jpg`;
+    imagesRef.current[index] = img;
+    return img;
+  };
+
+  // Load first frame initially
   useEffect(() => {
-    const images: HTMLImageElement[] = [];
-    let loadedCount = 0;
-
-    for (let i = 1; i <= frameCount; i++) {
-      const img = new Image();
-      // Pad frame number: 001, 002... 300
-      const paddedNum = i.toString().padStart(3, '0');
-      img.src = `/extracted/ezgif-frame-${paddedNum}.jpg`;
-      img.onload = () => {
-        loadedCount++;
-        // Render first frame as soon as it's loaded
-        if (i === 1) renderFrame(0);
-      };
-      images.push(img);
-    }
-    imagesRef.current = images;
+    const firstImg = loadImage(0);
+    firstImg.onload = () => renderFrame(0);
   }, []);
 
   const renderFrame = (index: number) => {
@@ -34,7 +30,10 @@ export default function BackgroundCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const img = imagesRef.current[index];
+    let img = imagesRef.current[index];
+    if (!img) {
+      img = loadImage(index);
+    }
     if (!img || !img.complete) return;
 
     // Handle full cover rendering (like object-fit: cover)
