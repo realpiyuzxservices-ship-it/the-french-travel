@@ -2,50 +2,60 @@ import { useEffect, useRef } from 'react';
 
 export default function BackgroundCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
-  // Custom scroll tracking
+
+  // Smooth scroll lerp state
   const scrollData = useRef({ current: 0, target: 0 });
+  const lastFrameIndex = useRef(-1);
+
   const frameCount = 300;
-  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(frameCount).fill(null));
+  const imagesRef = useRef<HTMLImageElement[]>([]);
+  // Track which frames are fully loaded to avoid drawing incomplete images
+  const loadedRef = useRef<boolean[]>(new Array(frameCount).fill(false));
 
-  // Function to load a single image
-  const loadImage = (index: number) => {
-    if (imagesRef.current[index]) return imagesRef.current[index];
-    const img = new Image();
-    const paddedNum = (index + 1).toString().padStart(3, '0');
-    img.src = `/extracted/ezgif-frame-${paddedNum}.jpg`;
-    imagesRef.current[index] = img;
-    return img;
-  };
-
-  // Load first frame initially
+  // Preload all frames
   useEffect(() => {
-    const firstImg = loadImage(0);
-    firstImg.onload = () => renderFrame(0);
+    const images: HTMLImageElement[] = new Array(frameCount);
+
+    for (let i = 0; i < frameCount; i++) {
+      const img = new Image();
+      const paddedNum = (i + 1).toString().padStart(3, '0');
+      img.src = `/extracted/ezgif-frame-${paddedNum}.jpg`;
+      img.decoding = 'async'; // non-blocking decode
+      img.onload = () => {
+        loadedRef.current[i] = true;
+        // Draw the very first frame as soon as it's ready
+        if (i === 0) renderFrame(0);
+      };
+      images[i] = img;
+    }
+    imagesRef.current = images;
   }, []);
 
   const renderFrame = (index: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
-    let img = imagesRef.current[index];
-    if (!img) {
-      img = loadImage(index);
-    }
-    if (!img || !img.complete) return;
+    const img = imagesRef.current[index];
+    if (!img || !loadedRef.current[index]) return;
 
-    // Handle full cover rendering (like object-fit: cover)
+    // Skip redundant draws
+    if (lastFrameIndex.current === index) return;
+    lastFrameIndex.current = index;
+
+    // Cover-fit calculation
     const cw = canvas.width;
     const ch = canvas.height;
-    const iw = img.width;
-    const ih = img.height;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+
+    if (!iw || !ih) return;
 
     const canvasRatio = cw / ch;
     const imgRatio = iw / ih;
 
-    let drawW, drawH, drawX, drawY;
+    let drawW: number, drawH: number, drawX: number, drawY: number;
 
     if (canvasRatio > imgRatio) {
       drawW = cw;
@@ -59,7 +69,6 @@ export default function BackgroundCanvas() {
       drawY = 0;
     }
 
-    ctx.clearRect(0, 0, cw, ch);
     ctx.drawImage(img, drawX, drawY, drawW, drawH);
   };
 
@@ -68,7 +77,6 @@ export default function BackgroundCanvas() {
     if (!target) return;
 
     const handleScroll = () => {
-      // Calculate progress from 0 to 1
       const maxScroll = target.scrollHeight - target.clientHeight;
       if (maxScroll <= 0) return;
       scrollData.current.target = target.scrollTop / maxScroll;
@@ -77,32 +85,44 @@ export default function BackgroundCanvas() {
     target.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    // Resize handler
     const handleResize = () => {
       if (canvasRef.current) {
         canvasRef.current.width = window.innerWidth;
         canvasRef.current.height = window.innerHeight;
-        // Re-render current frame on resize
+        // Force re-draw by resetting last frame cache
+        lastFrameIndex.current = -1;
         const frameIndex = Math.floor(scrollData.current.current * (frameCount - 1));
         renderFrame(frameIndex);
       }
     };
-    
+
     window.addEventListener('resize', handleResize);
     handleResize();
 
-    // Animation loop for smooth interpolation
     let animationFrameId: number;
+
     const renderLoop = () => {
-      // Damping factor for smooth scrubbing
-      scrollData.current.current += (scrollData.current.target - scrollData.current.current) * 0.1;
-      
+      const diff = scrollData.current.target - scrollData.current.current;
+
+      // Only lerp when there's a meaningful difference — avoids unnecessary draws
+      if (Math.abs(diff) > 0.0001) {
+        // Damping: 0.08 = smooth and lag-free; lower = more inertia
+        scrollData.current.current += diff * 0.08;
+      } else {
+        // Snap to exact target once very close to prevent perpetual micro-updates
+        scrollData.current.current = scrollData.current.target;
+      }
+
       const progress = scrollData.current.current;
-      const frameIndex = Math.max(0, Math.min(frameCount - 1, Math.floor(progress * (frameCount - 1))));
-      
+      const rawIndex = progress * (frameCount - 1);
+
+      // Round to nearest integer for crisp frame switching, not floor (avoids jitter)
+      const frameIndex = Math.max(0, Math.min(frameCount - 1, Math.round(rawIndex)));
+
       renderFrame(frameIndex);
       animationFrameId = requestAnimationFrame(renderLoop);
     };
+
     renderLoop();
 
     return () => {
@@ -118,7 +138,7 @@ export default function BackgroundCanvas() {
         ref={canvasRef}
         className="block w-full h-full"
       />
-      {/* Optional dark overlay to ensure text remains readable */}
+      {/* Dark overlay for text readability */}
       <div className="absolute inset-0 bg-black/40" />
     </div>
   );

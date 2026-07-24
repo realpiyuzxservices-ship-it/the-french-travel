@@ -4,6 +4,7 @@ import { Compass, Sparkles, Star, HelpCircle, ChevronDown, Award, Crown, ShieldC
 import parisPontDesArts from '../assets/images/paris_pont_des_arts_1784483639369.jpg';
 import testimonialParisCouple from '../assets/images/testimonial_paris_couple_1784484820401.jpg';
 import testimonialRivieraCouple from '../assets/images/testimonial_riviera_couple_1784484834845.jpg';
+import mariaCuratorPortrait from '../assets/images/maria_curator_portrait_1784482436749.jpg';
 
 interface HomeViewProps {
   onStartPlanning: (prefilledEmail?: string) => void;
@@ -284,10 +285,9 @@ export default function HomeView({ onStartPlanning, setActiveTab }: HomeViewProp
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-stretch">
           <div className="md:col-span-4 relative overflow-hidden rounded-3xl border border-white/10 glass-card min-h-[320px] md:min-h-full">
             <img 
-              src="/src/assets/images/maria_curator_portrait_1784482436749.jpg" 
+              src={mariaCuratorPortrait} 
               alt="Maria DuPont - Founder and Lead Travel Curator" 
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500 absolute inset-0"
+              className="w-full h-full object-cover object-top opacity-90 hover:opacity-100 transition-opacity duration-500 absolute inset-0"
             />
           </div>
 
